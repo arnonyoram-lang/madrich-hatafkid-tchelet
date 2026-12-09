@@ -38,12 +38,30 @@
   });
 
   // המבחן: אחרי בחירה מסמנים נכון / לא נכון במילים ובצבע, ומציגים את ההסבר.
-  all('.q').forEach(function (q) {
+  // כשכל המבחן פתוח (#d-score בעמוד): ציון אחרי כל תשובה, וכפתור להתחיל מחדש. עוברים מ-85.
+  var score = $('#d-score'), qs = all('.q');
+  function paintScore() {
+    if (!score) return;
+    var total = qs.length, answered = 0, right = 0;
+    qs.forEach(function (q) { var c = $('input:checked', q); if (c) { answered++; if (+c.value === +q.dataset.c) right++; } });
+    if (!answered) { score.textContent = 'בחר תשובה בכל שאלה. הציון יופיע כאן.'; return; }
+    if (answered < total) { score.textContent = 'ענית על ' + answered + ' מתוך ' + total + ' שאלות, ' + right + ' מהן נכון.'; return; }
+    var pct = Math.round(right / total * 100);
+    score.textContent = 'הציון שלך: ' + pct + '. ' + (pct >= 85 ? 'עברת את המבחן.' : 'עוד לא עברת: עוברים מציון 85. אפשר לחזור לפרקים ולנסות שוב.');
+  }
+  qs.forEach(function (q) {
     q.addEventListener('change', function (e) {
       var right = +q.dataset.c, picked = +e.target.value, why = $('.why', q);
       all('label', q).forEach(function (l, j) { l.className = j === right ? 'right' : (j === picked ? 'wrong' : ''); });
       why.textContent = (picked === right ? '✓ נכון. ' : '✗ לא נכון. ') + why.dataset.w;
+      paintScore();
     });
+  });
+  var reset = $('#d-quiz-reset');
+  if (reset) reset.addEventListener('click', function () {
+    qs.forEach(function (q) { all('input', q).forEach(function (i) { i.checked = false; }); all('label', q).forEach(function (l) { l.className = ''; }); $('.why', q).textContent = ''; });
+    paintScore();
+    var first = $('input', qs[0]); if (first) first.focus();
   });
 
   paint();
