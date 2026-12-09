@@ -1,0 +1,6 @@
+# GitHub Pages: לא לפרסם את קובצי ההסבר הפנימיים ואת סקריפט ההעתקה
+exclude:
+  - README.md
+  - CLAUDE.md
+  - DESIGN.md
+  - scripts
