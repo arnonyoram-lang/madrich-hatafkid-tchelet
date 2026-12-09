@@ -9,7 +9,7 @@ const DST = path.resolve(__dirname, '..');
 const SRC = path.resolve(DST, '..', 'מדריך התפקיד');
 const MAIN = 'https://arnonyoram-lang.github.io/madrich-hatafkid/';
 const SITE = 'https://arnonyoram-lang.github.io/madrich-hatafkid-tchelet/';
-const CSS_V = 't1'; // גרסת המטמון של קובצי העיצוב של גרסת התכלת — להעלות אחרי כל שינוי ב-CSS
+const CSS_V = 't2'; // גרסת המטמון של קובצי העיצוב של גרסת התכלת — להעלות אחרי כל שינוי ב-CSS
 
 const PAGES = ['index.html', 'privacy.html', 'accessibility.html', 'demo.html'];
 const FILES = ['js/main.js', 'js/demo.js'];

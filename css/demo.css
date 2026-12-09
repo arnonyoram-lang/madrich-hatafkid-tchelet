@@ -143,3 +143,28 @@ details>.in{padding:0 18px 16px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.d-prog span,.d-side{transition:none}}
 @media print{.d-top,.d-side,.d-tools,.d-foot{display:none}.d-wrap{display:block}.js .d-ch{display:block}}
 @media (max-width:430px){.d-tag{display:none}.d-logo{margin-inline-end:auto}}
+
+/* ===== t2 (09/12/2026) — חיים ונגיעות צבע, כמו בעמוד הראשי (ראו style.css). חזרה: התגית tchelet-t1 ===== */
+:root{--c2:#14907f;--c2-bg:#dff4ee;--c2-t:#0f7466;--c3:#e09a2e;--c3-bg:#fcefd9;--c3-t:#95560a;--c4:#6a5bd0;--c4-bg:#eeebfb;--c4-t:#5a4cc0;--c5:#e06a50;--c5-t:#b03f28;
+  --rainbow:linear-gradient(to left,var(--blue),var(--c2) 32%,var(--c3) 66%,var(--c5))}
+.d-top::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:var(--rainbow)}
+.d-tag::before{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:var(--c2);margin-inline-end:.4rem;vertical-align:middle;position:relative;top:-.08em}
+.d-prog span{background:linear-gradient(to left,var(--blue),var(--c2))}
+.d-part{color:var(--c2-t)}
+.d-side li a.is-done .d-n{background:var(--c2-t);border-color:var(--c2-t)}
+.d-product{border-inline-start:4px solid var(--c2)}
+.d-banner{border-inline-start-color:var(--c3);background:#fdf8ef;border-color:#f3e2c2}
+.goals{border-inline-start:4px solid var(--c2)}
+.goals b{color:var(--c2-t)}
+.note.tip{border-color:var(--c3);background:#fdf7ec}
+.note.ask{border-color:var(--c4);background:var(--c4-bg)}
+.steps>li:nth-child(5n+2)::before{background:var(--c2-t)}
+.steps>li:nth-child(5n+3)::before{background:var(--c4-t)}
+.steps>li:nth-child(5n+4)::before{background:var(--c3-t)}
+.steps>li:nth-child(5n+5)::before{background:var(--c5-t)}
+details[open]{box-shadow:inset -3px 0 0 var(--c2),var(--shadow)}
+details[open] summary::after{background:var(--c2-bg);color:var(--c2-t)}
+.take{background:radial-gradient(22rem 12rem at 0 100%,rgba(20,144,127,.12),transparent 70%),linear-gradient(180deg,var(--sky-100),var(--sky-50))}
+.take b{color:var(--c2-t)}
+.d-end{background:radial-gradient(26rem 14rem at 100% 0,rgba(20,144,127,.10),transparent 70%),radial-gradient(24rem 14rem at 0 100%,rgba(106,91,208,.08),transparent 70%),linear-gradient(180deg,var(--sky-100),var(--sky-50))}
+.d-locked{border-color:#bfe3d9}
